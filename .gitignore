@@ -1,0 +1,51 @@
+# ─── Dependencies ───
+node_modules/
+
+# ─── Secrets: NEVER commit ───
+.env
+.env.*
+!.env.example
+**/agent-bundle/.env
+
+# ─── Build outputs ───
+dist/
+dist-electron/
+release/
+out/
+
+# ─── Bundled AI runtimes (compiled binaries + models, GB-scale) ───
+bin/
+**/agent-bundle/
+!**/agent-bundle/README.md
+
+# ─── Databases & auth state ───
+*.db
+*.db-journal
+*.sqlite
+velora-auth.json
+**/agent-data/
+
+# ─── Downloaded runtime assets ───
+resources/piper/
+resources/piper/**/*
+!resources/piper/README.md
+
+# ─── Logs & temp ───
+*.log
+boot.log
+tmp/
+.tmp/
+
+# ─── OS / editor ───
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Additional runtime assets excluded from history (too large / regenerable)
+archived/production-snapshot-2026-11/apps/bot-electron/resources/piper/
+archived/dashboard/node_modules/
+archived/dashboard/dist/
+Dev/apps/agent/re/

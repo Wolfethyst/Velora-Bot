@@ -1,0 +1,57 @@
+{
+  "name": "velora-desktop-electron",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Velora Bot Studio Linux desktop app (Electron)",
+  "author": "Velora",
+  "main": "main.cjs",
+  "scripts": {
+    "dev:web:dashboard": "pnpm --filter @velora/dashboard dev",
+    "dev": "concurrently -k \"pnpm dev:web:dashboard\" \"wait-on tcp:3000 && cross-env ELECTRON_START_URL=http://localhost:3000 electron .\"",
+    "build:web": "pnpm --filter @velora/dashboard build",
+    "build:web:dashboard": "pnpm --filter @velora/dashboard build",
+    "prepare:agent": "pnpm --dir ../.. --filter @velora/shared build && pnpm --dir ../.. --filter @velora/events build && pnpm --dir ../.. --filter @velora/agent build && rm -rf agent-bundle && pnpm --dir ../.. --filter @velora/agent deploy --prod \"$PWD/agent-bundle\" && pnpm --dir ../.. --filter @velora/agent exec prisma generate --schema \"$PWD/agent-bundle/prisma/schema.prisma\"",
+    "prepare:assets": "node scripts/copy-assets.mjs",
+    "build:linux:bot": "pnpm build:web:dashboard && pnpm prepare:assets && pnpm prepare:agent && electron-builder --config electron-builder.bot.json --linux AppImage",
+    "build:linux": "pnpm build:linux:bot",
+    "build:linux:all": "pnpm build:linux"
+  },
+  "build": {
+    "appId": "tv.velora.studio.electron",
+    "productName": "Velora Bot Studio",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "agent-bundle/**/*",
+      "agent-bundle/node_modules/**/*",
+      "dashboard-out/**/*",
+      "package.json"
+    ],
+    "disableDefaultIgnoredFiles": true,
+    "extraResources": [
+      {
+        "from": "agent-bundle/node_modules",
+        "to": "app/agent-bundle/node_modules"
+      }
+    ],
+    "asar": false,
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility",
+      "artifactName": "Velora-Bot-Studio-Electron_${version}_${arch}.${ext}",
+      "icon": "build/icon.png"
+    }
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "wait-on": "^8.0.1"
+  }
+}

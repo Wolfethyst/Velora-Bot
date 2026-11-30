@@ -1,0 +1,51 @@
+{
+  "appId": "tv.velora.bot.electron",
+  "productName": "Velora Bot",
+  "directories": {
+    "output": "dist"
+  },
+  "files": [
+    "main.cjs",
+    "preload.cjs",
+    "agent-bundle/**/*",
+    "agent-bundle/node_modules/**/*",
+    "dashboard-out/**/*",
+    "package.json",
+    "bin/**/*"
+  ],
+  "disableDefaultIgnoredFiles": true,
+  "extraResources": [
+    {
+      "from": "agent-bundle/node_modules",
+      "to": "app/agent-bundle/node_modules"
+    },
+    {
+      "from": "../../bin/vosk-model-small",
+      "to": "app/bin/vosk-model-small"
+    },
+    {
+      "from": "../../scripts/vosk-transcribe.py",
+      "to": "app/scripts/vosk-transcribe.py"
+    },
+    {
+      "from": "../../scripts/vosk-worker.py",
+      "to": "app/scripts/vosk-worker.py"
+    },
+    {
+      "from": "../../bin/vosk-python-deps",
+      "to": "app/bin/vosk-python-deps"
+    }
+  ],
+  "extraMetadata": {
+    "veloraVariant": "bot"
+  },
+  "asar": false,
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "category": "Utility",
+    "artifactName": "Velora-Bot_${version}_${arch}.${ext}",
+    "icon": "build/icon.png"
+  }
+}

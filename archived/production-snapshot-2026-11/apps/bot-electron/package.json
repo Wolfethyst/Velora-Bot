@@ -1,0 +1,38 @@
+{
+  "name": "@velora/bot-electron",
+  "private": true,
+  "version": "0.1.0",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
+    "prepare:agent": "npm exec --yes pnpm@9.15.0 -- --filter @velora/agent build && rm -rf agent-bundle && npm exec --yes pnpm@9.15.0 -- --filter @velora/agent deploy --prod agent-bundle && npm exec --yes pnpm@9.15.0 -- --filter @velora/agent exec prisma generate --schema \"$PWD/agent-bundle/prisma/schema.prisma\"",
+    "prepare:piper": "node scripts/download-piper.mjs",
+    "pack": "electron-builder --dir",
+    "dist": "npm run build && npm run prepare:agent && npm run prepare:piper && electron-builder",
+    "dist:linux": "npm run build && npm run prepare:agent && npm run prepare:piper && electron-builder --linux",
+    "dist:win": "npm run build && npm run prepare:agent && npm run prepare:piper && electron-builder --win",
+    "dist:mac": "npm run build && npm run prepare:agent && electron-builder --mac",
+    "dist:all": "npm run build && npm run prepare:agent && npm run prepare:piper && electron-builder --linux --win",
+    "dist:all:with-mac": "npm run build && npm run prepare:agent && electron-builder --linux --win --mac"
+  },
+  "dependencies": {
+    "@velora/shared": "workspace:*",
+    "@velora/events": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/node": "^22.10.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.3.1",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^3.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}

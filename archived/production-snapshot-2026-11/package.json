@@ -1,0 +1,25 @@
+{
+  "name": "velora-bot-studio",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.15.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm exec --yes pnpm@9.15.0 -- --filter @velora/bot-electron dev",
+    "build": "npm exec --yes pnpm@9.15.0 -- --filter @velora/bot-electron build",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "dependencies": {
+    "formidable": "^3.5.4",
+    "tsx": "^4.19.2"
+  },
+  "devDependencies": {
+    "@hapi/address": "^5.1.1",
+    "@types/formidable": "^3.5.0"
+  }
+}

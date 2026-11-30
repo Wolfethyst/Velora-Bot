@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "outDir": "dist",
+    "types": ["node"]
+  },
+  "include": [
+    "src/**/*",
+    "electron/preload.ts"
+  ],
+  "exclude": ["node_modules", "dist", "dist-electron", "out"]
+}

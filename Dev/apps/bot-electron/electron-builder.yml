@@ -1,0 +1,40 @@
+appId: tv.velora.bot.electron
+productName: Velora Bot
+directories:
+  output: release
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - agent-bundle/**/*
+  - agent-bundle/node_modules/**/*
+  - package.json
+disableDefaultIgnoredFiles: true
+asar: false
+npmRebuild: false
+extraResources:
+  - from: agent-bundle/node_modules
+    to: app/agent-bundle/node_modules
+  - from: resources/piper
+    to: piper
+extraMetadata:
+  veloraVariant: bot
+linux:
+  target:
+    - AppImage
+    - tar.gz
+  category: Utility
+  artifactName: Velora-Bot_${version}_${arch}.${ext}
+win:
+  target:
+    - nsis
+    - portable
+nsis:
+  artifactName: Velora-Bot_${version}_${arch}_Setup.${ext}
+portable:
+  artifactName: Velora-Bot_${version}_${arch}_Portable.${ext}
+mac:
+  target:
+    - dmg
+    - zip
+  category: public.app-category.utilities
+  artifactName: Velora-Bot_${version}_${arch}.${ext}

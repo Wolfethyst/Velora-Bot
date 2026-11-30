@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-electron/
+release/
+agent-bundle/prisma/dev.db
+agent-bundle/prisma/*.db-journal
+agent-bundle/data/velora-auth.json
+agent-bundle/re

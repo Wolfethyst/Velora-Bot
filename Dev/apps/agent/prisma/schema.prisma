@@ -1,0 +1,76 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "windows", "debian-openssl-3.0.x", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  createdAt DateTime @default(now())
+}
+
+// Main action (like "Welcome New Subscriber")
+model Action {
+  id          String       @id @default(cuid())
+  name        String
+  description String?
+  enabled     Boolean      @default(true)
+  cooldownSec Int          @default(0)
+  subActions  SubAction[]
+  triggers    TriggerMap[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+// Individual task within an action (send chat, play sound, execute code, etc.)
+model SubAction {
+  id         String   @id @default(cuid())
+  actionId   String
+  action     Action   @relation(fields: [actionId], references: [id], onDelete: Cascade)
+  type       String   // "chat.send", "sound.play", "webhook.post", "obs.control", "csharp.exec"
+  config     String   // JSON config for the sub-action
+  order      Int      // Order of execution (1, 2, 3, etc.)
+  enabled    Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+// Maps event triggers to actions with conditions
+model TriggerMap {
+  id            String   @id @default(cuid())
+  actionId      String
+  action        Action   @relation(fields: [actionId], references: [id], onDelete: Cascade)
+  eventType     String   // "chat.message", "channel.follow", "channel.subscribe", "channel.redeem"
+  condition     String?  // JSON: {containsText: "keywords", minBits: 100, etc.}
+  enabled       Boolean  @default(true)
+  createdAt     DateTime @default(now())
+}
+
+model Cooldown {
+  id         String   @id @default(cuid())
+  actionKey  String   @unique
+  expiresAt  DateTime
+}
+
+model LogEntry {
+  id        String   @id @default(cuid())
+  level     String
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model Variable {
+  id        String   @id @default(cuid())
+  name      String
+  value     String
+  scope     String   @default("global")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([scope, name])
+}

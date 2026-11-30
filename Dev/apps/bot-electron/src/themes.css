@@ -1,0 +1,164 @@
+/* ═══════════════════════════════════════════
+   Velora Relay — Theme System
+   Applied via [data-theme] on <html>
+   Default: velora
+   ═══════════════════════════════════════════ */
+
+/* ── Theme: Ocean (original) ────────────────── */
+[data-theme="ocean"] {
+  --bg: #101a26;
+  --bg-elev: #152435;
+  --bg-panel: #192d43;
+  --text: #e7eff9;
+  --muted: #8ca4bc;
+  --accent: #31c48d;
+  --accent-strong: #22a06b;
+  --warn: #f6c453;
+  --danger: #ff6b6b;
+  --border: #29425b;
+  --scroll-thumb: rgba(68, 120, 162, 0.95);
+  --scroll-thumb-hover: rgba(89, 151, 198, 0.98);
+  --scroll-track: rgba(8, 18, 28, 0.92);
+}
+
+[data-theme="ocean"] .panel {
+  background: linear-gradient(180deg, rgba(25, 45, 67, 0.92), rgba(20, 34, 50, 0.96));
+}
+
+/* ── Theme: Velora (default) ────────────────── */
+[data-theme="velora"] {
+  --bg: #0d0a04;
+  --bg-elev: #1a1105;
+  --bg-panel: #221607;
+  --text: #f5ede0;
+  --muted: #a89070;
+  --accent: #f59e0b;
+  --accent-strong: #d97706;
+  --warn: #fb923c;
+  --danger: #f43f5e;
+  --border: #3d2e12;
+  --scroll-thumb: rgba(245, 158, 11, 0.45);
+  --scroll-thumb-hover: rgba(245, 158, 11, 0.7);
+  --scroll-track: rgba(13, 10, 4, 0.92);
+}
+
+[data-theme="velora"],
+[data-theme="velora"] body,
+[data-theme="velora"] #root {
+  background:
+    radial-gradient(circle at 15% 10%, #1f1206 0%, #0d0a04 45%),
+    radial-gradient(circle at 80% 120%, #2a1a08 0%, transparent 55%);
+}
+
+[data-theme="velora"] .btn.primary {
+  background: linear-gradient(180deg, #d97706, #92400e);
+}
+
+[data-theme="velora"] .overlay-switch.on {
+  background: linear-gradient(90deg, #d97706, #f59e0b);
+}
+
+[data-theme="velora"] .chat-resizer:hover {
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.35), rgba(217, 119, 6, 0.35));
+}
+
+[data-theme="velora"] *::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.45), rgba(217, 119, 6, 0.45));
+}
+
+[data-theme="velora"] *::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.7), rgba(217, 119, 6, 0.7));
+}
+
+[data-theme="velora"] .panel {
+  background: linear-gradient(180deg, rgba(34, 22, 7, 0.95), rgba(13, 10, 4, 0.98));
+}
+
+/* ── Theme: Midnight ────────────────────────── */
+[data-theme="midnight"] {
+  --bg: #0a0a10;
+  --bg-elev: #111118;
+  --bg-panel: #18181f;
+  --text: #e8eaf0;
+  --muted: #8891a4;
+  --accent: #6366f1;
+  --accent-strong: #4f46e5;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  --border: #2a2a38;
+  --scroll-thumb: rgba(99, 102, 241, 0.5);
+  --scroll-thumb-hover: rgba(99, 102, 241, 0.75);
+  --scroll-track: rgba(10, 10, 16, 0.92);
+}
+
+[data-theme="midnight"],
+[data-theme="midnight"] body,
+[data-theme="midnight"] #root {
+  background:
+    radial-gradient(circle at 15% 10%, #1a1a2e 0%, #0a0a10 45%),
+    radial-gradient(circle at 80% 120%, #16162a 0%, transparent 55%);
+}
+
+[data-theme="midnight"] .btn.primary {
+  background: linear-gradient(180deg, #4f46e5, #3730a3);
+}
+
+[data-theme="midnight"] .overlay-switch.on {
+  background: linear-gradient(90deg, #4f46e5, #6366f1);
+}
+
+[data-theme="midnight"] .chat-resizer:hover {
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.35), rgba(79, 70, 229, 0.35));
+}
+
+[data-theme="midnight"] *::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.5), rgba(79, 70, 229, 0.5));
+}
+
+[data-theme="midnight"] *::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.75), rgba(79, 70, 229, 0.75));
+}
+
+[data-theme="midnight"] .panel {
+  background: linear-gradient(180deg, rgba(24, 24, 31, 0.95), rgba(10, 10, 16, 0.98));
+}
+
+
+/* ── Theme: Brand (dynamic accent from Velora profile) ── */
+[data-theme="brand"] {
+  --bg: #0a0a0f;
+  --bg-elev: #111119;
+  --bg-panel: #171720;
+  --text: #eeeef5;
+  --muted: #8b8b9e;
+  --accent: #888888; /* overridden at runtime via applyBrandAccent() */
+  --accent-strong: #666666; /* overridden at runtime */
+  --warn: #f59e0b;
+  --danger: #f43f5e;
+  --border: #22222e;
+  --scroll-thumb: rgba(136, 136, 136, 0.45); /* overridden at runtime */
+  --scroll-thumb-hover: rgba(136, 136, 136, 0.7); /* overridden at runtime */
+  --scroll-track: rgba(10, 10, 15, 0.92);
+}
+
+[data-theme="brand"],
+[data-theme="brand"] body,
+[data-theme="brand"] #root {
+  background:
+    radial-gradient(circle at 15% 10%, #17172a 0%, #0a0a0f 45%),
+    radial-gradient(circle at 80% 120%, #141424 0%, transparent 55%);
+}
+
+[data-theme="brand"] .btn.primary {
+  background: linear-gradient(180deg, var(--accent-strong), color-mix(in srgb, var(--accent-strong) 60%, black));
+  border-color: var(--accent);
+}
+
+[data-theme="brand"] .overlay-switch.on {
+  background: linear-gradient(90deg, var(--accent-strong), var(--accent));
+}
+
+[data-theme="brand"] .chat-resizer:hover {
+  background: linear-gradient(180deg, rgba(128,128,128,0.35), rgba(100,100,100,0.2));
+  /* accent applied dynamically -- CSS can'''t use inline var for RGBA decomposition */
+}

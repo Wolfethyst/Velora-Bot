@@ -1,0 +1,19 @@
+{
+  "name": "@velora/events",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "dev": "tsc -w -p tsconfig.json",
+    "build": "tsc -p tsconfig.json",
+    "lint": "echo \"No lint rules yet\"",
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"No events tests yet\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}
