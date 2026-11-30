@@ -8,7 +8,7 @@
     "build": "electron-vite build",
     "preview": "electron-vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
-    "prepare:agent": "npm exec --yes pnpm@9.15.0 -- --filter @velora/shared --filter @velora/events --filter @velora/agent build && rm -rf agent-bundle && npm exec --yes pnpm@9.15.0 -- --filter @velora/agent deploy --prod --config.node-linker=hoisted agent-bundle && npm exec --yes pnpm@9.15.0 -- --filter @velora/agent exec prisma generate --schema \"$PWD/agent-bundle/prisma/schema.prisma\" && node scripts/copy-whisper-assets.mjs && node scripts/copy-llama-assets.mjs",
+    "prepare:agent": "npm exec --yes pnpm@9.15.0 -- --filter @velora/shared --filter @velora/events --filter @velora/agent build && rm -rf agent-bundle && npm exec --yes pnpm@9.15.0 -- --filter @velora/agent deploy --prod --config.node-linker=hoisted agent-bundle && npm exec --yes pnpm@9.15.0 -- --filter @velora/agent exec prisma generate --schema \"$PWD/agent-bundle/prisma/schema.prisma\" && node scripts/copy-whisper-assets.mjs && node scripts/copy-llama-assets.mjs && node scripts/copy-env-credentials.mjs",
     "prepare:piper": "node scripts/download-piper.mjs",
     "verify:bundle": "node scripts/verify-runtime-assets.mjs",
     "pack": "electron-builder --dir",
